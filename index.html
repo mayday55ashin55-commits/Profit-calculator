@@ -1,30 +1,34 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
-<body style="font-family: sans-serif; background-color: #f4f7f6; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0;">
-    <div style="background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); display: flex; gap: 30px;">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>毛利計算機</title>
+</head>
+<body style="font-family: sans-serif; background-color: #f4f7f6; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 20px;">
+    <div style="background: white; padding: 25px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; max-width: 500px; width: 100%;">
         
-        <div style="width: 220px;">
+        <div style="flex: 1; min-width: 200px;">
             <h2 style="color: #333; text-align: center; margin-bottom: 20px;">💰 毛利計算機</h2>
-            <div style="margin-bottom: 15px;">
-                <label style="display: block; margin-bottom: 5px;">成本：</label>
-                <input type="text" id="cost" oninput="formatInput(this)" placeholder="0" style="padding: 10px; border: 2px solid #eee; border-radius: 8px; width: 90%;">
+            <div style="margin-bottom: 12px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold;">成本：</label>
+                <input type="text" id="cost" oninput="formatInput(this)" placeholder="0" style="padding: 12px; border: 2px solid #eee; border-radius: 10px; width: 90%; font-size: 16px;">
             </div>
-            <div style="margin-bottom: 20px;">
-                <label style="display: block; margin-bottom: 5px;">售價：</label>
-                <input type="text" id="price" oninput="formatInput(this)" placeholder="0" style="padding: 10px; border: 2px solid #eee; border-radius: 8px; width: 90%;">
+            <div style="margin-bottom: 18px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold;">售價：</label>
+                <input type="text" id="price" oninput="formatInput(this)" placeholder="0" style="padding: 12px; border: 2px solid #eee; border-radius: 10px; width: 90%; font-size: 16px;">
             </div>
-            <button onclick="calcAll()" style="background: #ff9a9e; border: none; padding: 12px; border-radius: 25px; color: white; font-weight: bold; cursor: pointer; width: 100%; margin-bottom: 10px;">開始計算 ✨</button>
-            <button onclick="resetAll()" style="background: #ff9f43; border: none; padding: 10px; border-radius: 25px; color: white; font-weight: bold; cursor: pointer; width: 100%;">全部重設 🔄</button>
+            <button onclick="calcAll()" style="background: #ff9a9e; border: none; padding: 14px; border-radius: 25px; color: white; font-weight: bold; cursor: pointer; width: 100%; margin-bottom: 10px; font-size: 16px;">開始計算 ✨</button>
+            <button onclick="resetAll()" style="background: #ff9f43; border: none; padding: 12px; border-radius: 25px; color: white; font-weight: bold; cursor: pointer; width: 100%; font-size: 14px;">全部重設 🔄</button>
         </div>
 
-        <div style="display: flex; flex-direction: column; justify-content: center; gap: 15px;">
-            <div style="background: #ebfaf0; border: 2px solid #27ae60; padding: 20px; border-radius: 15px; min-width: 150px; text-align: center;">
-                <span style="color: #666; display: block;">毛利 (GP)</span>
-                <strong style="color: #27ae60; font-size: 24px;"><span id="gp_val">0</span> <small style="font-size: 14px;">元</small></strong>
+        <div style="flex: 1; min-width: 200px; display: flex; flex-direction: column; justify-content: center; gap: 15px;">
+            <div style="background: #ebfaf0; border: 2px solid #27ae60; padding: 20px; border-radius: 15px; text-align: center;">
+                <span style="color: #666; display: block; font-size: 14px;">毛利 (GP)</span>
+                <strong style="color: #27ae60; font-size: 28px;"><span id="gp_val">0</span> <small style="font-size: 14px;">元</small></strong>
             </div>
-            <div style="background: #eef7ff; border: 2px solid #4facfe; padding: 20px; border-radius: 15px; min-width: 150px; text-align: center;">
-                <span style="color: #666; display: block;">毛利率 (%)</span>
-                <strong style="color: #4facfe; font-size: 24px;"><span id="margin_val">0</span> <small style="font-size: 14px;">%</small></strong>
+            <div style="background: #eef7ff; border: 2px solid #4facfe; padding: 20px; border-radius: 15px; text-align: center;">
+                <span style="color: #666; display: block; font-size: 14px;">毛利率 (%)</span>
+                <strong style="color: #4facfe; font-size: 28px;"><span id="margin_val">0</span> <small style="font-size: 14px;">%</small></strong>
             </div>
         </div>
     </div>
