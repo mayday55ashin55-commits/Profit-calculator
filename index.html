@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<body style="font-family: sans-serif; background-color: #f4f7f6; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0;">
+    <div style="background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); display: flex; gap: 30px;">
+        
+        <div style="width: 220px;">
+            <h2 style="color: #333; text-align: center; margin-bottom: 20px;">💰 毛利計算機</h2>
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px;">成本：</label>
+                <input type="text" id="cost" oninput="formatInput(this)" placeholder="0" style="padding: 10px; border: 2px solid #eee; border-radius: 8px; width: 90%;">
+            </div>
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; margin-bottom: 5px;">售價：</label>
+                <input type="text" id="price" oninput="formatInput(this)" placeholder="0" style="padding: 10px; border: 2px solid #eee; border-radius: 8px; width: 90%;">
+            </div>
+            <button onclick="calcAll()" style="background: #ff9a9e; border: none; padding: 12px; border-radius: 25px; color: white; font-weight: bold; cursor: pointer; width: 100%; margin-bottom: 10px;">開始計算 ✨</button>
+            <button onclick="resetAll()" style="background: #ff9f43; border: none; padding: 10px; border-radius: 25px; color: white; font-weight: bold; cursor: pointer; width: 100%;">全部重設 🔄</button>
+        </div>
+
+        <div style="display: flex; flex-direction: column; justify-content: center; gap: 15px;">
+            <div style="background: #ebfaf0; border: 2px solid #27ae60; padding: 20px; border-radius: 15px; min-width: 150px; text-align: center;">
+                <span style="color: #666; display: block;">毛利 (GP)</span>
+                <strong style="color: #27ae60; font-size: 24px;"><span id="gp_val">0</span> <small style="font-size: 14px;">元</small></strong>
+            </div>
+            <div style="background: #eef7ff; border: 2px solid #4facfe; padding: 20px; border-radius: 15px; min-width: 150px; text-align: center;">
+                <span style="color: #666; display: block;">毛利率 (%)</span>
+                <strong style="color: #4facfe; font-size: 24px;"><span id="margin_val">0</span> <small style="font-size: 14px;">%</small></strong>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function formatInput(el) {
+            let val = el.value.replace(/,/g, '');
+            if(!isNaN(val) && val !== "") { el.value = Number(val).toLocaleString(); }
+        }
+        function getNum(id) { return parseFloat(document.getElementById(id).value.replace(/,/g, '')) || 0; }
+        function calcAll() {
+            const cost = getNum('cost');
+            const price = getNum('price');
+            document.getElementById('gp_val').innerText = (price - cost).toLocaleString();
+            if (price !== 0) {
+                document.getElementById('margin_val').innerText = (((price - cost) / price) * 100).toFixed(2);
+            } else { document.getElementById('margin_val').innerText = "0"; }
+        }
+        function resetAll() {
+            document.getElementById('cost').value = ""; document.getElementById('price').value = "";
+            document.getElementById('gp_val').innerText = "0"; document.getElementById('margin_val').innerText = "0";
+        }
+    </script>
+</body>
+</html>
